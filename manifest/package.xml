@@ -14,5 +14,7 @@
   <types><members>*</members><name>PermissionSetGroup</name></types>
   <types><members>*</members><name>SharingRules</name></types>
   <types><members>*</members><name>Group</name></types>
+  <types><members>*</members><name>FlowDefinition</name></types>
+  <types><members>Flow</members><name>Settings</name></types>
   <version>68.0</version>
 </Package>
