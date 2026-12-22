@@ -17,5 +17,8 @@
   <types><members>*</members><name>FlowDefinition</name></types>
   <types><members>Flow</members><name>Settings</name></types>
   <types><members>Countries</members><name>GlobalValueSet</name></types>
+  <types><members>*</members><name>NamedCredential</name></types>
+  <types><members>*</members><name>ExternalCredential</name></types>
+  <types><members>*</members><name>RemoteSiteSetting</name></types>
   <version>68.0</version>
 </Package>

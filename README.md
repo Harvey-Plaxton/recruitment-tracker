@@ -13,7 +13,7 @@ A learning project built while preparing for a Salesforce Developer role.
 - [x] Week 3: Flow builder
 - [x] Week 4: Flows and migration from Workflow Rules / Process Builder
 - [x] Week 5: Apex classes, VS Code integration, DML, Javascript Test Page
-- [ ] Week 6-7: Apex triggers and tests
+- [x] Week 6-7: Apex triggers and tests
 - [ ] Week 8-9: Lightning Web Components and Aura
 
 ## Reports and dashboards (Week 1)
@@ -80,3 +80,32 @@ After that fix, I tested the CandidateService Class method getCandidates in teh 
 Finally I created an apex method using DML in InsertNewCandidates to insert a list of 5 candidates in one statement.
 
 ![insertCandidates](docs/screenshots/new-candidates.png)
+
+## Apex Triggers (Week 6)
+
+Created Apex Trigger preventDuplicateApplications that triggers before insert on Applications. The trigger is constructed with appropriate bulkification. The trigger checks if the list of created applications has an already existing application with the same candidate and position. If it does, it triggers an error. If not, the application is added to the list of applications that the trigger checks against.
+
+Created test Apex Trigger countApplications that triggers after insert or update on Applications. The trigger retrives the positions related to the triggering applications, then retrieved all applications relating to the modified positions. Then updates the position field Applications_Apex_Test__c to a count of the number of applications related to it. The trigger is bulkified by updating the positions in one DML call, as well as only updating the positions that could have been changed by new applications.
+
+Created Apex Trigger blockDeletedPositions that triggers before delete on Positions. The trigger blocks positions from being deleted if it has a related application in the 'New', 'Considering', or 'Interviewing' stage within a bulkified SOQL For-loop.
+
+## Apex Testing (Week 7)
+Created TestDataFactory with test methods to insert new Candidate, Position, as well as insert a list of positions given integer parameter of positions to create. Also includes methods to return (not insert) a single application or a list of applications for given position and candidate ID parameters.
+
+Used the TestDataFactory methods in TestpreventDuplicateApplications, which tests the preventDuplicateApplications week 6 class in the bulk negative and the positive case, achieving 100% coverage.
+
+Added new method to the TestDataFactory that takes a number of positions and number of applications per position as parameters, then inserts the given selection into the database as a test. The method is careful to not use duplicate candidate+position when inserting the given number of applications for a single position.
+
+Used the new Factory method to test bulk positive and bulk negative for the week 6 blockDeletedPositions trigger. Achieved 100% coverage.
+
+## Batch Apex (Week 7)
+Created batch apex class CloseOldPositions which closes positions that were created over 90 days ago that are still vacant. It sets the position stage to Expired. 
+
+Created test class that inserts 10 positions that are vacant and over 90 days old, plus two control records (not vacant, and not old enough). Achieved 100% coverage on the CloseOldPositions class.
+
+## API Callout (Week 7)
+Authorised a free public API endpoint for test data. https://randomuser.me
+
+Created apex class Candidate Callout with two methods. One method to make a GET callout to the API, taking an integer count as a parameter, which returns the GET response containing a collection of users with details. The number of users returned is equal to the integer parameter specified. A second method generateCandidates() strips the response data for key details to create a new candidate for each user in the response. Added a limit in the method that allows only a maximum of 500 candidates to be generated so as to not exceed Org limits. Mainly the size limit on callouts.
+
+Tested the Candidate callout by creating a static resource of 2 users in a response, then created a mock test class to achieve 100% coverage on the class.
