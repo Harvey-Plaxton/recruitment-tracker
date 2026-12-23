@@ -1,0 +1,30 @@
+<template>
+    <lightning-card title="Candidates">
+        <div class="slds-p-horizontal_medium slds-p-bottom_small">
+            <lightning-input
+                type="search"
+                label="Search by Name"
+                placeholder="Type a candidate name..."
+                value={searchTerm}
+                onchange={handleSearchChange}
+            ></lightning-input>
+        </div>
+
+        <template lwc:if={hasRows}>
+            <lightning-datatable
+                key-field="Id"
+                data={filteredCandidates}
+                columns={columns}
+                hide-checkbox-column
+            ></lightning-datatable>
+        </template>
+        <template lwc:elseif={candidates.error}>
+            <p class="slds-p-horizontal_medium slds-text-color_error">
+                Unable to load candidates.
+            </p>
+        </template>
+        <template lwc:else>
+            <p class="slds-p-horizontal_medium">No matching candidates.</p>
+        </template>
+    </lightning-card>
+</template>
