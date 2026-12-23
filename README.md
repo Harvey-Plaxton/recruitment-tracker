@@ -14,7 +14,9 @@ A learning project built while preparing for a Salesforce Developer role.
 - [x] Week 4: Flows and migration from Workflow Rules / Process Builder
 - [x] Week 5: Apex classes, VS Code integration, DML, Javascript Test Page
 - [x] Week 6-7: Apex triggers and tests
-- [ ] Week 8-9: Lightning Web Components and Aura
+- [x] Week 8: Lightning Web Components and Aura
+- [ ] Week 9: Lightning Web Components and Aura II
+
 
 ## Reports and dashboards (Week 1)
 Built in the org and shown here as screenshots.
@@ -109,3 +111,12 @@ Authorised a free public API endpoint for test data. https://randomuser.me
 Created apex class Candidate Callout with two methods. One method to make a GET callout to the API, taking an integer count as a parameter, which returns the GET response containing a collection of users with details. The number of users returned is equal to the integer parameter specified. A second method generateCandidates() strips the response data for key details to create a new candidate for each user in the response. Added a limit in the method that allows only a maximum of 500 candidates to be generated so as to not exceed Org limits. Mainly the size limit on callouts.
 
 Tested the Candidate callout by creating a static resource of 2 users in a response, then created a mock test class to achieve 100% coverage on the class.
+
+## Lightning Web Components (Week 8)
+Created new Apex Class CandidateCollector that returns all candidates. Class called using wire decorator in LWC candidateList that displays the collected candidate records in a lightning table. Then, created lightning app page Candidate Constructor which displays the LWC. 
+
+Modified the candidateList LWC to include a search by name search bar that is case insensitive, and uses conditional directives.
+
+Modified the LWC xml code further to allow the LWC to appear on the Position__c record page.
+
+![candidateLWC](docs/screenshots/candidate-lwc.png)
